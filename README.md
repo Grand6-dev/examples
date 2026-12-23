@@ -51,7 +51,7 @@ It listens on port 8787. Put it behind an https address and add that address to 
 
 ## Limits and keys
 
-Without a key you have 60 requests an hour per IP address. The two pages need no key, because each visitor uses their own limit. For the bot, [make a free key](https://developers.grand6.dev/account/keys) and set it as `GRAND6_KEY`. Never put a key into a page: everybody who opens it can read it.
+Without a key you have 30 requests an hour per IP address. The two pages need no key, because each visitor uses their own limit. For the bot, [make a free key](https://developers.grand6.dev/account/keys) and set it as `GRAND6_KEY`. Never put a key into a page: everybody who opens it can read it.
 
 ## More
 
