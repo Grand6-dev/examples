@@ -1,12 +1,28 @@
+![Grand6 examples: a map and a safe finder](.github/assets/banner.png)
+
 # Grand6 examples
 
-Three small programs that use the [Grand6 API](https://developers.grand6.dev), the API for GTA 6 data. All of them run without an account.
+[![CI](https://github.com/Grand6-dev/examples/actions/workflows/ci.yml/badge.svg)](https://github.com/Grand6-dev/examples/actions/workflows/ci.yml)
+[![Licence: MIT](https://img.shields.io/badge/licence-MIT-222c36)](LICENSE)
+
+Four small programs that use the [Grand6 API](https://developers.grand6.dev), the API for GTA 6 data. The first three run without an account.
 
 | Folder | What it is | Start it |
 | --- | --- | --- |
 | [map-embed](map-embed) | The hotels of GTA 6 on a Leaflet map, in one HTML file | Open `map-embed/index.html` in a browser |
 | [safe-finder](safe-finder) | A search field for safe codes, in one HTML file | Open `safe-finder/index.html` in a browser |
 | [discord-command](discord-command) | A Discord bot that answers `/gta coupe` | See below |
+| [price-alert](price-alert) | A webhook server that says when a price changes | See below |
+
+## Map embed
+
+![Hotels on a map](.github/assets/map-embed.png)
+
+## Safe finder
+
+![Safe finder](.github/assets/safe-finder.png)
+
+Both pictures show the pages with live data from 2026-12-23.
 
 ## Discord command
 
@@ -20,6 +36,18 @@ You need Node.js 22 or newer.
 npm install
 DISCORD_TOKEN=your-token npm run bot
 ```
+
+A bot with more commands is in [discord-bot](https://github.com/Grand6-dev/discord-bot).
+
+## Price alerts
+
+Grand6 sends changes of the data to your server by [webhook](https://developers.grand6.dev/webhooks). This needs the Pro or Business plan. The server checks the signature, keeps the deliveries with a new price and reads that price from the API.
+
+```sh
+GRAND6_WEBHOOK_SECRET=whsec_your-secret npm run alerts
+```
+
+It listens on port 8787. Put it behind an https address and add that address to your account. Set `DISCORD_WEBHOOK_URL` to post each line into a channel.
 
 ## Limits and keys
 

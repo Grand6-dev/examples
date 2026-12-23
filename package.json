@@ -6,6 +6,7 @@
   "engines": { "node": ">=22" },
   "scripts": {
     "bot": "node discord-command/bot.mjs",
+    "alerts": "node price-alert/server.mjs",
     "test": "node --test test/examples.test.mjs"
   },
   "dependencies": { "discord.js": "^14.28.1" }
