@@ -1,0 +1,12 @@
+{
+  "name": "grand6-examples",
+  "private": true,
+  "type": "module",
+  "license": "MIT",
+  "engines": { "node": ">=22" },
+  "scripts": {
+    "bot": "node discord-command/bot.mjs",
+    "test": "node --test test/examples.test.mjs"
+  },
+  "dependencies": { "discord.js": "^14.28.1" }
+}

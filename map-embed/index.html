@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width">
+<title>Hotels in GTA 6</title>
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin>
+<div id="map" style="height: 80vh"></div>
+<p id="note"></p>
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin></script>
+<script type="module">
+  const map = L.map('map', { crs: L.CRS.Simple, minZoom: -6, maxZoom: 3 }).setView([0, 0], -4);
+  map.attributionControl.addAttribution('<a href="https://grand6.dev">Data by Grand6</a>');
+
+  try {
+    const response = await fetch('https://api.grand6.dev/v1/map?kind=place&category=hotel');
+    const points = await response.json();
+    if (!response.ok) throw new Error(points.error.message);
+    const layer = L.geoJSON(points, {
+      pointToLayer: (feature, position) => L.circleMarker(position, { radius: 7 }),
+      onEachFeature: (feature, marker) => {
+        const name = document.createElement('strong');
+        name.textContent = feature.properties.name;
+        marker.bindPopup(name);
+      },
+    }).addTo(map);
+    if (points.features.length) map.fitBounds(layer.getBounds(), { padding: [30, 30] });
+    document.getElementById('note').textContent = `${points.features.length} hotels`;
+  } catch (error) {
+    document.getElementById('note').textContent = `The map did not load. ${error.message}`;
+  }
+</script>
+</html>

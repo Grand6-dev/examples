@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width">
+<title>GTA 6 safe codes</title>
+<style>
+  body { font: 1rem/1.5 system-ui, sans-serif; max-width: 40rem; margin: 2rem auto; padding: 0 1rem; }
+  input { font: inherit; width: 100%; padding: .5rem; box-sizing: border-box; }
+  li { margin: 1rem 0; }
+  code { font-size: 1.25rem; }
+</style>
+<h1>GTA 6 safe codes</h1>
+<label>Name or place <input id="words" type="search" maxlength="100" placeholder="laundry"></label>
+<p id="note" role="status"></p>
+<ul id="safes"></ul>
+<p><a href="https://grand6.dev">Data by Grand6</a></p>
+<script type="module">
+  const words = document.getElementById('words');
+  const note = document.getElementById('note');
+  const list = document.getElementById('safes');
+  let running;
+  let timer;
+
+  // textContent and not innerHTML, so a text from the API can never become code.
+  function element(tag, text) {
+    const node = document.createElement(tag);
+    node.textContent = text;
+    return node;
+  }
+
+  async function find() {
+    running?.abort();
+    const mine = (running = new AbortController());
+    const query = new URLSearchParams({ limit: '20', fields: 'name,attrs.code,attrs.where' });
+    if (words.value.trim()) query.set('q', words.value.trim());
+    try {
+      const response = await fetch(`https://api.grand6.dev/v1/safes?${query}`, { signal: mine.signal });
+      const body = await response.json();
+      if (!response.ok) throw new Error(body.error.message);
+      list.replaceChildren(...body.data.map((safe) => {
+        const item = document.createElement('li');
+        item.append(element('strong', safe.name), ' ', element('code', safe.attrs?.code ?? 'no code known'), element('div', safe.attrs?.where ?? ''));
+        return item;
+      }));
+      note.textContent = body.meta.total ? `${body.data.length} of ${body.meta.total}` : 'Nothing found.';
+    } catch (error) {
+      if (mine.signal.aborted) return;
+      list.replaceChildren();
+      note.textContent = `The codes did not load. ${error.message}`;
+    }
+  }
+
+  // One request after the typing stops, not one for each letter.
+  words.addEventListener('input', () => { clearTimeout(timer); timer = setTimeout(find, 400); });
+  find();
+</script>
+</html>
